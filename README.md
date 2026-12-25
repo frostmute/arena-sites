@@ -12,8 +12,6 @@ Keep curating in Are.na. Arena Sites renders a single channel, a multi-channel s
 [![pnpm 10](https://img.shields.io/badge/pnpm-10-F69220.svg?logo=pnpm&logoColor=white)](https://pnpm.io)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
 
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Ffrostmute%2Farena-sites&env=ARENA_CHANNEL&envDescription=Enter%20a%20public%20Are.na%20channel%20URL%20or%20slug)
-
 <br />
 
 <img src="docs/assets/social-preview.png" alt="Arena Sites editorial landing page preview" width="100%" />
@@ -82,6 +80,8 @@ Arena Sites gives a single channel, a curated multi-channel site, or an Are.na u
 ## Quick start
 
 ### Option 1: Deploy to Vercel
+
+[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Ffrostmute%2Farena-sites&env=ARENA_CHANNEL&envDescription=Enter%20a%20public%20Are.na%20channel%20URL%20or%20slug)
 
 1. Click **Deploy with Vercel** above (or import your fork manually).
 2. Set **Root Directory** to `apps/web`. Keep the rest of the repository intact so workspace packages resolve.
