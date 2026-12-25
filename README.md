@@ -1,6 +1,6 @@
 <div align="center">
 
-# Arena Sites
+# Are.na-Sites
 
 **Publish [Are.na](https://www.are.na) channels or a full user profile as a calm, self-hosted editorial site.**
 
