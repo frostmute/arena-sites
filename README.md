@@ -88,7 +88,7 @@ Arena Sites gives a single channel, a curated multi-channel site, or an Are.na u
 
 [![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Ffrostmute%2Farena-sites&env=ARENA_CHANNEL&envDescription=Enter%20a%20public%20Are.na%20channel%20URL%20or%20slug)
 
-1. Click **Deploy with Vercel** above (or import your fork manually).
+1. Click **Deploy with Vercel** above, click **Use this template** on GitHub for a fresh standalone repo, or **Fork** if you want easy upstream updates (and PRs).
 2. Set **Root Directory** to `apps/web`. Keep the rest of the repository intact so workspace packages resolve.
 3. Configure **one source mode**: `ARENA_CHANNEL` (single channel), `ARENA_CHANNELS` (multi-channel nav), or `ARENA_USER` (profile directory).
 4. Optionally add `SITE_TEMPLATE`, `SITE_INDEX_VIEW`, `SITE_TITLE`, `SITE_DESCRIPTION`, `NEXT_PUBLIC_SITE_URL`, or `ARENA_USER_AGENT`.
@@ -146,7 +146,7 @@ If multiple source variables are set, precedence is **`ARENA_USER` > `ARENA_CHAN
 
 ## Customization
 
-Arena Sites is meant to be forked and adapted. Open **`/guide`** while running locally to browse copy-ready `.env.local` recipes, export config directly from any draft preview (`Use this config ↗`), and inspect the file map:
+Arena Sites is meant to be used as a template or forked and adapted. Open **`/guide`** while running locally to browse copy-ready `.env.local` recipes, export config directly from any draft preview (`Use this config ↗`), and inspect the file map:
 
 - **Layouts, nav & block markup:** [`packages/templates/src/index.tsx`](packages/templates/src/index.tsx)
 - **Color tokens, typography, layouts & dark theme:** [`apps/web/app/globals.css`](apps/web/app/globals.css)
