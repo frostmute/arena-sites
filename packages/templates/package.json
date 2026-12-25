@@ -18,7 +18,7 @@
   },
   "devDependencies": {
     "@types/react": "^19.1.13",
-    "@types/sanitize-html": "^2.16.1",
+    "@types/sanitize-html": "^2.16.2",
     "typescript": "^5.9.2"
   }
 }
