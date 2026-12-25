@@ -11,6 +11,11 @@ Keep curating in Are.na. Arena Sites renders a single channel, a multi-channel s
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-000000.svg?logo=next.js&logoColor=white)](https://nextjs.org)
 [![pnpm 10](https://img.shields.io/badge/pnpm-10-F69220.svg?logo=pnpm&logoColor=white)](https://pnpm.io)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6.svg?logo=typescript&logoColor=white)](https://www.typescriptlang.org)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-arena--sites.vercel.app-5b6c55.svg?logo=vercel&logoColor=white)](https://arena-sites.vercel.app)
+
+<br />
+
+**[Live demo](https://arena-sites.vercel.app)** · **[Setup guide](https://arena-sites.vercel.app/guide)** · **[Example archive](https://arena-sites.vercel.app/example)**
 
 <br />
 
