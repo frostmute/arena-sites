@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import { resolveTemplate } from '@arena-sites/templates';
+import { ThemeToggle } from '../../theme-toggle';
 import { getPersonalSiteConfig } from '@/lib/personal-site-config';
 import { getPersonalChannelArchive } from '@/lib/personal-archive';
 import { absoluteSiteUrl } from '@/lib/site-url';
@@ -74,6 +75,7 @@ export default async function PersonalChannelPage({
       navItems={result.navItems}
       activeSlug={result.snapshot.channel.slug}
       siteTitle={result.siteTitle}
+      utilitySlot={<ThemeToggle />}
     />
   );
 }

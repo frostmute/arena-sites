@@ -21,9 +21,18 @@ export function ThemeToggle() {
   }
 
   return (
-    <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark}>
-      <span className="theme-toggle-icon" aria-hidden="true">{dark ? '◐' : '◑'}</span>
-      <span>{dark ? 'Light' : 'Dark'}</span>
+    <button
+      className="theme-toggle"
+      type="button"
+      onClick={toggleTheme}
+      aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+      aria-pressed={dark}
+      title={dark ? 'Switch to light theme' : 'Switch to dark theme'}
+    >
+      <span className="theme-toggle-icon" aria-hidden="true">
+        {dark ? '◐' : '◑'}
+      </span>
+      <span className="theme-toggle-label">{dark ? 'Light' : 'Dark'}</span>
     </button>
   );
 }

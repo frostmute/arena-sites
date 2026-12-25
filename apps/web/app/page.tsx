@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { UserIndexTemplate, resolveTemplate } from '@arena-sites/templates';
 import { SiteHeader } from './site-header';
+import { ThemeToggle } from './theme-toggle';
 import { getPersonalSiteConfig } from '@/lib/personal-site-config';
 import {
   getPersonalArchive,
@@ -46,12 +47,12 @@ function LandingPage() {
         </section>
         <section className="manifesto wrap" id="how-it-works">
           <div className="section-index"><span>01 / THE IDEA</span><span>✺</span></div>
-          <div className="manifesto-body"><p className="eyebrow">CURATE ON ARE.NA. SHARE IT YOUR WAY.</p><h2>Less setup.<br /><em>More curation.</em></h2><p>Keep curating in Are.na. Arena Sites reads one channel, a list of channels, or a full user profile and turns it into a fast, customizable site.</p></div>
+          <div className="manifesto-body"><p className="eyebrow">CURATE ON ARE.NA. SHARE IT YOUR WAY.</p><h2>Less setup.<br /><em>More curation.</em></h2><p>Keep curating in Are.na. Are.na-Sites reads one channel, a list of channels, or a full user profile and turns it into a fast, customizable site.</p></div>
           <div className="steps"><div><span>01</span><h3>Pick a source mode</h3><p>Preview a single channel (<code>ARENA_CHANNEL</code>), multi-channel nav (<code>ARENA_CHANNELS</code>), or a user profile (<code>ARENA_USER</code>).</p></div><div><span>02</span><h3>Choose a layout</h3><p>Switch between <code>archive-grid</code>, <code>portfolio</code>, <code>blog</code>, and <code>index</code> (with 4 directory views) in light or dark mode.</p></div><div><span>03</span><h3>Fork &amp; deploy</h3><p>Use the <Link href="/guide">built-in setup guide</Link> to copy your draft’s <code>.env.local</code> config, edit the templates, and deploy anywhere.</p></div></div>
         </section>
         <section className="closing wrap"><span className="closing-star">✺</span><div><p className="eyebrow">OPEN SOURCE &amp; SELF-HOSTABLE</p><h2>Make room for<br /><em>your point of view.</em></h2><Link className="button primary" href="/create">Create a local draft <span aria-hidden="true">↗</span></Link></div><p className="closing-note">MIT-licensed. Built for personal archives, research boards, and public collections.</p></section>
       </main>
-      <footer className="site-footer wrap"><Link href="/" className="footer-logo">✺ &nbsp; arenasites.</Link><span>INDEPENDENT OPEN-SOURCE TOOL · NOT AFFILIATED WITH ARE.NA</span><a href="https://www.are.na" target="_blank" rel="noreferrer">ARE.NA ↗</a></footer>
+      <footer className="site-footer wrap"><Link href="/" className="footer-logo">✺ &nbsp; are.na-sites.</Link><span>INDEPENDENT OPEN-SOURCE TOOL · NOT AFFILIATED WITH ARE.NA</span><a href="https://www.are.na" target="_blank" rel="noreferrer">ARE.NA ↗</a></footer>
     </>
   );
 }
@@ -110,7 +111,7 @@ export default async function HomePage() {
         if (config.mode === 'single') {
           const { channel, page } = await getPersonalArchive(config);
           const Template = resolveTemplate(config.templateId);
-          return <Template channel={channel} page={page} />;
+          return <Template channel={channel} page={page} utilitySlot={<ThemeToggle />} />;
         }
 
         const index = await getPersonalSiteIndex(config);
@@ -124,6 +125,7 @@ export default async function HomePage() {
           navItems={index.navItems}
           failedCount={index.failedCount}
           indexView={config.defaultIndexView}
+          utilitySlot={<ThemeToggle />}
           directorySlot={
             <InteractiveChannelDirectory
               channels={index.channels}
@@ -145,6 +147,7 @@ export default async function HomePage() {
           navItems={[]}
           failedCount={index.failedCount}
           indexView={config.defaultIndexView}
+          utilitySlot={<ThemeToggle />}
         />
       );
     }
@@ -159,6 +162,7 @@ export default async function HomePage() {
           navItems={index.navItems}
           failedCount={index.failedCount}
           indexView={config.defaultIndexView}
+          utilitySlot={<ThemeToggle />}
           directorySlot={
             <InteractiveChannelDirectory
               channels={index.channels}
@@ -178,6 +182,7 @@ export default async function HomePage() {
             navItems={channelResult.navItems}
             activeSlug={channelResult.snapshot.channel.slug}
             siteTitle={channelResult.siteTitle}
+            utilitySlot={<ThemeToggle />}
           />
         );
       } catch {

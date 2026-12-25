@@ -22,7 +22,7 @@ export function normalizeMetaDescription(value: string | null | undefined, fallb
 }
 
 export function buildSiteSeo(input: SiteSeoInput): Metadata {
-  const title = input.channelTitle.trim() || input.name.trim() || 'Arena Sites';
+  const title = input.channelTitle.trim() || input.name.trim() || 'Are.na-Sites';
   const description = normalizeMetaDescription(
     input.channelDescription,
     `Explore ${title}, a website generated from a public Are.na channel.`,
@@ -50,7 +50,7 @@ export function buildSiteSeo(input: SiteSeoInput): Metadata {
       title,
       description,
       url: canonicalUrl,
-      siteName: 'Arena Sites',
+      siteName: 'Are.na-Sites',
       ...(imageUrl
         ? {
             images: [

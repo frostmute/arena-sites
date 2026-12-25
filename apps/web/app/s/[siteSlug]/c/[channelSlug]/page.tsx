@@ -5,6 +5,7 @@ import { getArenaSnapshot, type ArenaSnapshot } from '@arena-sites/arena';
 import { getStoredSiteBySlug, updateStoredSnapshot } from '@arena-sites/db';
 import { resolveTemplate, type TemplateNavItem } from '@arena-sites/templates';
 import { isServerlessHost } from '@/lib/personal-site-config';
+import { ThemeToggle } from '../../../../theme-toggle';
 import type { StoredDraftSnapshot, UserIndexSnapshot } from '../../../../create/actions';
 
 export const dynamic = 'force-dynamic';
@@ -199,12 +200,15 @@ export default async function StoredDraftChannelPage({
               {option.label}
             </Link>
           ))}
-          <Link
-            href={`/guide?site=${encodeURIComponent(stored.site.slug)}&layout=${encodeURIComponent(activeLayout)}`}
-            className="preview-config-link"
-          >
-            Use this config ↗
-          </Link>
+          <span className="preview-bar-actions">
+            <ThemeToggle />
+            <Link
+              href={`/guide?site=${encodeURIComponent(stored.site.slug)}&layout=${encodeURIComponent(activeLayout)}`}
+              className="preview-config-link"
+            >
+              Use this config ↗
+            </Link>
+          </span>
         </span>
       </div>
       <Template

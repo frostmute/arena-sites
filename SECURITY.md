@@ -2,7 +2,7 @@
 
 ## Reporting a vulnerability
 
-If you discover a security issue in Arena Sites, please do not disclose it publicly in an issue before it has been reviewed. Contact the repository maintainer privately via GitHub Security Advisories with:
+If you discover a security issue in Are.na-Sites, please do not disclose it publicly in an issue before it has been reviewed. Contact the repository maintainer privately via GitHub Security Advisories with:
 
 - A description of the vulnerability and its potential impact
 - Steps to reproduce or a minimal proof of concept

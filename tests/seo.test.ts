@@ -29,7 +29,7 @@ describe('stored-site metadata', () => {
 
     expect(seo.alternates?.canonical).toContain('/s/research-board');
     expect(seo.robots).toMatchObject({ index: true, follow: true });
-    expect(seo.openGraph?.siteName).toBe('Arena Sites');
+    expect(seo.openGraph?.siteName).toBe('Are.na-Sites');
     expect(seo.openGraph?.images).toEqual([{ url: 'https://images.example/cover.jpg' }]);
     expect(seo.twitter?.card).toBe('summary_large_image');
   });

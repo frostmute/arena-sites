@@ -12,6 +12,7 @@ import type { StoredDraftSnapshot, UserIndexSnapshot } from '../../create/action
 import { buildSiteSeo } from '@/lib/seo';
 import { isServerlessHost } from '@/lib/personal-site-config';
 import { InteractiveChannelDirectory } from "../../index-directory-client";
+import { ThemeToggle } from '../../theme-toggle';
 
 function isUserIndexSnapshot(snapshot: StoredDraftSnapshot): snapshot is UserIndexSnapshot {
   return 'kind' in snapshot && snapshot.kind === 'user-index';
@@ -74,7 +75,10 @@ export default async function StoredSitePage({
           <span>
             Draft user index · synced {new Date(stored.currentSnapshot.fetchedAt).toLocaleString()}
           </span>
-          <Link href={`/guide?site=${encodeURIComponent(stored.site.slug)}`}>Use this config ↗</Link>
+          <span className="preview-bar-actions">
+            <ThemeToggle />
+            <Link href={`/guide?site=${encodeURIComponent(stored.site.slug)}`}>Use this config ↗</Link>
+          </span>
         </div>
         <UserIndexTemplate
           user={primary.user}
@@ -125,7 +129,10 @@ export default async function StoredSitePage({
           <span>
             Draft snapshot · synced {new Date(activeEntry.fetchedAt).toLocaleString()}
           </span>
-          <Link href={`/guide?site=${encodeURIComponent(stored.site.slug)}&layout=index`}>Use this config ↗</Link>
+          <span className="preview-bar-actions">
+            <ThemeToggle />
+            <Link href={`/guide?site=${encodeURIComponent(stored.site.slug)}&layout=index`}>Use this config ↗</Link>
+          </span>
         </div>
         <UserIndexTemplate
           title={stored.site.name}
@@ -158,7 +165,10 @@ export default async function StoredSitePage({
         <span>
           Draft snapshot · synced {new Date(activeEntry.fetchedAt).toLocaleString()}
         </span>
-        <Link href={`/guide?site=${encodeURIComponent(stored.site.slug)}&layout=${encodeURIComponent(stored.site.templateId)}`}>Use this config ↗</Link>
+        <span className="preview-bar-actions">
+          <ThemeToggle />
+          <Link href={`/guide?site=${encodeURIComponent(stored.site.slug)}&layout=${encodeURIComponent(stored.site.templateId)}`}>Use this config ↗</Link>
+        </span>
       </div>
       <Template
         channel={activeSnapshot.channel}

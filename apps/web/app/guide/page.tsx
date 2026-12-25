@@ -24,7 +24,7 @@ export const dynamic = 'force-dynamic';
 export const metadata: Metadata = {
   title: 'Setup & customization guide',
   description:
-    'Turn a local Arena Sites draft into a forked, self-hosted Are.na site with custom layouts, multi-channel navigation, and styling.',
+    'Turn a local Are.na-Sites draft into a forked, self-hosted Are.na site with custom layouts, multi-channel navigation, and styling.',
   robots: { index: false, follow: false },
 };
 
@@ -217,7 +217,7 @@ export default async function GuidePage({
               Pick what drives <em>your site.</em>
             </h2>
             <p>
-              Arena Sites switches behavior from environment variables. No database is required in
+              Are.na-Sites switches behavior from environment variables. No database is required in
               hosted mode—Are.na remains the source of truth, cached on the server.
             </p>
           </div>
@@ -407,7 +407,7 @@ export default async function GuidePage({
       </main>
       <footer className="site-footer wrap">
         <Link href="/" className="footer-logo">
-          ✺ &nbsp; arenasites.
+          ✺ &nbsp; are.na-sites.
         </Link>
         <span>INDEPENDENT OPEN-SOURCE TOOL · NOT AFFILIATED WITH ARE.NA</span>
         <a href="https://www.are.na" target="_blank" rel="noreferrer">

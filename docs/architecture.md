@@ -1,6 +1,6 @@
 # Architecture
 
-Arena Sites is a pnpm monorepo with a single Next.js web app and three internal workspace packages.
+Are.na-Sites is a pnpm monorepo with a single Next.js web app and three internal workspace packages.
 
 ```text
 arena-sites/

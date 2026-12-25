@@ -1,6 +1,6 @@
 # Contributing
 
-Contributions that keep Arena Sites small, readable, and easy to self-host are welcome.
+Contributions that keep Are.na-Sites small, readable, and easy to self-host are welcome.
 
 ## Development setup
 

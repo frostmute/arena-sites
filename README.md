@@ -76,11 +76,15 @@ Arena Sites gives a single channel, a curated multi-channel site, or an Are.na u
 | :---: | :---: |
 | <img src="docs/assets/create-light.png" alt="Local draft builder supporting single channel, multi-channel, and user profile modes" width="100%" /> | <img src="docs/assets/guide-light.png" alt="Built-in /guide setup and customization configurator" width="100%" /> |
 
-| Example archive |
-| :---: |
-| <img src="docs/assets/example-light.png" alt="Illustrative example archive" width="60%" /> |
+| Portfolio layout (`portfolio`) | Blog layout (`blog`) |
+| :---: | :---: |
+| <img src="docs/assets/portfolio-light.png" alt="Portfolio layout with large visual plates and editorial captions" width="100%" /> | <img src="docs/assets/blog-light.png" alt="Single-column Blog layout with reading width and dated entries" width="100%" /> |
 
-*Screenshots above show the landing page, `/create` draft builder, `/guide` configurator, illustrative example, and `archive-grid` layout. Run locally and open `/create` or `/guide` to preview `portfolio`, `blog`, and `index` (`mosaic`, `bento`, `poster`, `stack`).*
+| Directory index (`index` — mosaic & poster fallbacks) | Example archive |
+| :---: | :---: |
+| <img src="docs/assets/index-light.png" alt="Channel directory index with mosaic previews, poster cards, and live view switcher" width="100%" /> | <img src="docs/assets/example-light.png" alt="Illustrative example archive" width="100%" /> |
+
+*Screenshots above show the landing page, `/create` draft builder, `/guide` configurator, illustrative example, and all four layouts (`archive-grid`, `portfolio`, `blog`, and `index`).*
 
 ## Quick start
 

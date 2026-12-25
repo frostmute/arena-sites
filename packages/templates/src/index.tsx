@@ -50,6 +50,7 @@ export type ArchiveGridTemplateProps = {
   activeSlug?: string | null;
   siteTitle?: string | null;
   homeHref?: string;
+  utilitySlot?: React.ReactNode;
 };
 
 export type UserIndexTemplateProps = {
@@ -63,6 +64,7 @@ export type UserIndexTemplateProps = {
   channelBaseHref?: string;
   indexView?: IndexViewMode;
   directorySlot?: React.ReactNode;
+  utilitySlot?: React.ReactNode;
 };
 
 function safeNavHref(href: string): string | null {
@@ -284,12 +286,19 @@ export function ArchiveGridTemplate({
   activeSlug = null,
   siteTitle = null,
   homeHref = '/',
+  utilitySlot = null,
 }: ArchiveGridTemplateProps) {
   const channelHref = toSafeHttpUrl(channel.url);
   const { total, incomplete } = getArchiveCoverage(channel, page);
   return (
     <main className="template-shell" data-template="archive-grid">
-      <div className="template-masthead"><span>AN ARE.NA COLLECTION <b>✺</b></span><span>AN ONGOING INDEX</span></div>
+      <div className="template-masthead">
+        <span>AN ARE.NA COLLECTION <b>✺</b></span>
+        <span className="template-masthead-right">
+          <span>AN ONGOING INDEX</span>
+          {utilitySlot}
+        </span>
+      </div>
       <TemplateNav navItems={navItems} activeSlug={activeSlug ?? channel.slug} siteTitle={siteTitle} homeHref={homeHref} />
       <header className="template-header">
         <div>
@@ -312,7 +321,7 @@ export function ArchiveGridTemplate({
       ) : (
         <p className="archive-empty">Nothing here yet. Add something to your Are.na channel to begin your collection.</p>
       )}
-      <footer className="template-footer"><span>✺ &nbsp; MADE FOR THE THINGS WORTH KEEPING.</span><span>POWERED BY ARENA SITES</span></footer>
+      <footer className="template-footer"><span>✺ &nbsp; MADE FOR THE THINGS WORTH KEEPING.</span><span>POWERED BY ARE.NA-SITES</span></footer>
     </main>
   );
 }
@@ -324,12 +333,19 @@ export function PortfolioTemplate({
   activeSlug = null,
   siteTitle = null,
   homeHref = '/',
+  utilitySlot = null,
 }: ArchiveGridTemplateProps) {
   const channelHref = toSafeHttpUrl(channel.url);
   const { total, incomplete } = getArchiveCoverage(channel, page);
   return (
     <main className="template-shell" data-template="portfolio">
-      <div className="template-masthead"><span>SELECTED WORK <b>✺</b></span><span>PORTFOLIO</span></div>
+      <div className="template-masthead">
+        <span>SELECTED WORK <b>✺</b></span>
+        <span className="template-masthead-right">
+          <span>PORTFOLIO</span>
+          {utilitySlot}
+        </span>
+      </div>
       <TemplateNav navItems={navItems} activeSlug={activeSlug ?? channel.slug} siteTitle={siteTitle} homeHref={homeHref} />
       <header className="template-header portfolio-header">
         <div>
@@ -350,7 +366,7 @@ export function PortfolioTemplate({
       ) : (
         <p className="archive-empty">Nothing here yet. Add blocks to this channel to populate your portfolio.</p>
       )}
-      <footer className="template-footer"><span>✺ &nbsp; SELECTED WORKS.</span><span>POWERED BY ARENA SITES</span></footer>
+      <footer className="template-footer"><span>✺ &nbsp; SELECTED WORKS.</span><span>POWERED BY ARE.NA-SITES</span></footer>
     </main>
   );
 }
@@ -362,12 +378,19 @@ export function BlogTemplate({
   activeSlug = null,
   siteTitle = null,
   homeHref = '/',
+  utilitySlot = null,
 }: ArchiveGridTemplateProps) {
   const channelHref = toSafeHttpUrl(channel.url);
   const { total, incomplete } = getArchiveCoverage(channel, page);
   return (
     <main className="template-shell" data-template="blog">
-      <div className="template-masthead"><span>NOTES &amp; WRITING <b>✺</b></span><span>JOURNAL</span></div>
+      <div className="template-masthead">
+        <span>NOTES &amp; WRITING <b>✺</b></span>
+        <span className="template-masthead-right">
+          <span>JOURNAL</span>
+          {utilitySlot}
+        </span>
+      </div>
       <TemplateNav navItems={navItems} activeSlug={activeSlug ?? channel.slug} siteTitle={siteTitle} homeHref={homeHref} />
       <header className="template-header blog-header">
         <div>
@@ -388,7 +411,7 @@ export function BlogTemplate({
       ) : (
         <p className="archive-empty">No entries yet. Add text or links to this channel to publish your first note.</p>
       )}
-      <footer className="template-footer"><span>✺ &nbsp; WRITTEN &amp; COLLECTED ON ARE.NA.</span><span>POWERED BY ARENA SITES</span></footer>
+      <footer className="template-footer"><span>✺ &nbsp; WRITTEN &amp; COLLECTED ON ARE.NA.</span><span>POWERED BY ARE.NA-SITES</span></footer>
     </main>
   );
 }
@@ -404,6 +427,7 @@ export function UserIndexTemplate({
   channelBaseHref = '/c',
   indexView = 'mosaic',
   directorySlot = null,
+  utilitySlot = null,
 }: UserIndexTemplateProps) {
   const heading = title ?? user?.name ?? 'Collections';
   const safeBioHtml = user?.bioHtml && !description ? sanitizeArenaHtml(user.bioHtml) : '';
@@ -412,7 +436,13 @@ export function UserIndexTemplate({
 
   return (
     <main className="template-shell" data-template="index">
-      <div className="template-masthead"><span>{user ? 'PERSONAL INDEX' : 'MULTI-CHANNEL INDEX'} <b>✺</b></span><span>{channels.length} {channels.length === 1 ? 'CHANNEL' : 'CHANNELS'}</span></div>
+      <div className="template-masthead">
+        <span>{user ? 'PERSONAL INDEX' : 'MULTI-CHANNEL INDEX'} <b>✺</b></span>
+        <span className="template-masthead-right">
+          <span>{channels.length} {channels.length === 1 ? 'CHANNEL' : 'CHANNELS'}</span>
+          {utilitySlot}
+        </span>
+      </div>
       <TemplateNav navItems={navItems} activeSlug={null} siteTitle={heading} />
       <header className="template-header index-header">
         <div className="index-identity">
@@ -510,7 +540,7 @@ export function UserIndexTemplate({
       ) : (
         <p className="archive-empty">No matching channels are available to display.</p>
       )}
-      <footer className="template-footer"><span>✺ &nbsp; CURATED ON ARE.NA.</span><span>POWERED BY ARENA SITES</span></footer>
+      <footer className="template-footer"><span>✺ &nbsp; CURATED ON ARE.NA.</span><span>POWERED BY ARE.NA-SITES</span></footer>
     </main>
   );
 }

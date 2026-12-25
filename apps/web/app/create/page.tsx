@@ -93,7 +93,7 @@ export default async function CreateSitePage({
         </div>
       </main>
       <footer className="create-footer wrap">
-        <span>✺ &nbsp; ARENASITES</span>
+        <span>✺ &nbsp; ARE.NA-SITES</span>
         <span>INDEPENDENT OPEN-SOURCE TOOL · NOT AFFILIATED WITH ARE.NA</span>
       </footer>
     </>
