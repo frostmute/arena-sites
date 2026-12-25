@@ -1,0 +1,39 @@
+{
+  "name": "arena-sites",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Self-hostable editorial website for Are.na channels and user profiles.",
+  "license": "MIT",
+  "homepage": "https://github.com/frostmute/arena-sites#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/frostmute/arena-sites.git"
+  },
+  "bugs": {
+    "url": "https://github.com/frostmute/arena-sites/issues"
+  },
+  "packageManager": "pnpm@10.0.0",
+  "scripts": {
+    "dev": "pnpm --filter @arena-sites/web dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "vitest run"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "pnpm": {
+    "overrides": {
+      "domutils": ">=4.1.0",
+      "postcss": ">=8.5.27",
+      "semver": ">=7.8.6",
+      "sharp": ">=0.35.5",
+      "source-map-js": ">=1.2.2"
+    }
+  },
+  "devDependencies": {
+    "typescript": "^5.9.2",
+    "vitest": "^5.0.1"
+  }
+}

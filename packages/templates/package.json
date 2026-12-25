@@ -1,0 +1,24 @@
+{
+  "name": "@arena-sites/templates",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "exports": {
+    ".": "./src/index.tsx"
+  },
+  "scripts": {
+    "build": "tsc --noEmit",
+    "typecheck": "tsc --noEmit",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@arena-sites/arena": "workspace:*",
+    "react": "^19.1.1",
+    "sanitize-html": "^2.19.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.13",
+    "@types/sanitize-html": "^2.16.1",
+    "typescript": "^5.9.2"
+  }
+}
