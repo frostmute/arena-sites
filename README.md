@@ -6,6 +6,7 @@
 
 Keep curating in Are.na. Arena Sites renders a single channel, a multi-channel site with derived navigation, or a user profile directory across four layouts—with light and dark themes, automatic caching, a built-in `/guide` configurator, and zero database required.
 
+[![CI](https://github.com/frostmute/arena-sites/actions/workflows/ci.yml/badge.svg)](https://github.com/frostmute/arena-sites/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-5b6c55.svg)](LICENSE)
 [![Node.js >= 22](https://img.shields.io/badge/Node.js-%E2%89%A522-339933.svg?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Next.js 15](https://img.shields.io/badge/Next.js-15-000000.svg?logo=next.js&logoColor=white)](https://nextjs.org)
@@ -19,7 +20,7 @@ Keep curating in Are.na. Arena Sites renders a single channel, a multi-channel s
 
 <br />
 
-<img src="docs/assets/social-preview.png" alt="Arena Sites editorial landing page preview" width="100%" />
+<img src="docs/assets/social-preview.png" alt="Are.na-Sites editorial landing page preview" width="100%" />
 
 </div>
 
