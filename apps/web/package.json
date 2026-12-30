@@ -14,7 +14,7 @@
     "@arena-sites/arena": "workspace:*",
     "@arena-sites/db": "workspace:*",
     "@arena-sites/templates": "workspace:*",
-    "next": "^15.5.31",
+    "next": "^16.5.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },
