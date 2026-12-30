@@ -30,7 +30,7 @@ export const metadata: Metadata = {
     template: '%s · Are.na-Sites',
   },
   description:
-    'Publish Are.na channels or a user profile as a self-hosted editorial site across four layouts with light and dark themes.',
+    'Turn any Are.na channel, or your whole profile, into a fast, good-looking site you host yourself.',
   applicationName: 'Are.na-Sites',
 };
 

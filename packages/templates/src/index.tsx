@@ -51,6 +51,8 @@ export type ArchiveGridTemplateProps = {
   siteTitle?: string | null;
   homeHref?: string;
   utilitySlot?: React.ReactNode;
+  /** Render inside another page shell (for example the marketing preview). */
+  embedded?: boolean;
 };
 
 export type UserIndexTemplateProps = {
@@ -287,11 +289,13 @@ export function ArchiveGridTemplate({
   siteTitle = null,
   homeHref = '/',
   utilitySlot = null,
+  embedded = false,
 }: ArchiveGridTemplateProps) {
   const channelHref = toSafeHttpUrl(channel.url);
   const { total, incomplete } = getArchiveCoverage(channel, page);
+  const Shell = embedded ? 'div' : 'main';
   return (
-    <main className="template-shell" data-template="archive-grid">
+    <Shell className={embedded ? 'template-shell template-embedded' : 'template-shell'} data-template="archive-grid">
       <div className="template-masthead">
         <span>AN ARE.NA COLLECTION <b>✺</b></span>
         <span className="template-masthead-right">
@@ -312,7 +316,7 @@ export function ArchiveGridTemplate({
           {channelHref && <a href={channelHref} target="_blank" rel="noopener noreferrer ugc nofollow">VIEW SOURCE ↗</a>}
         </div>
       </header>
-      {incomplete && <p className="archive-notice">Showing the first page of this channel{total !== null ? ` (${page.blocks.length} of ${total} entries)` : ''}. View the full collection on Are.na.</p>}
+      {!embedded && incomplete && <p className="archive-notice">Showing the first page of this channel{total !== null ? ` (${page.blocks.length} of ${total} entries)` : ''}. View the full collection on Are.na.</p>}
       <div className="archive-rule"><span>THE COLLECTION</span><span>CURATED ON ARE.NA &nbsp; ✺</span></div>
       {page.blocks.length ? (
         <section className="template-grid" aria-label="Channel collection">
@@ -322,7 +326,7 @@ export function ArchiveGridTemplate({
         <p className="archive-empty">Nothing here yet. Add something to your Are.na channel to begin your collection.</p>
       )}
       <footer className="template-footer"><span>✺ &nbsp; MADE FOR THE THINGS WORTH KEEPING.</span><span>POWERED BY ARE.NA-SITES</span></footer>
-    </main>
+    </Shell>
   );
 }
 
