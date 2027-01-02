@@ -83,9 +83,9 @@ Arena Sites gives a single channel, a curated multi-channel site, or an Are.na u
 
 | Directory index (`index` — mosaic & poster fallbacks) | Example archive |
 | :---: | :---: |
-| <img src="docs/assets/index-light.png" alt="Channel directory index with mosaic previews, poster cards, and live view switcher" width="100%" /> | <img src="docs/assets/example-light.png" alt="Illustrative example archive" width="100%" /> |
+| <img src="docs/assets/index-light.png" alt="Channel directory index with mosaic previews, poster cards, and live view switcher" width="100%" /> | <img src="docs/assets/example-light.png" alt="Live Spheres.Sphered example site" width="100%" /> |
 
-*Screenshots above show the landing page, `/create` draft builder, `/guide` configurator, illustrative example, and all four layouts (`archive-grid`, `portfolio`, `blog`, and `index`).*
+*Screenshots above show the landing page, `/create` draft builder, `/guide` configurator, the live `/example` channel, and all four layouts (`archive-grid`, `portfolio`, `blog`, and `index`).*
 
 ## Quick start
 
@@ -188,7 +188,7 @@ When `ARENA_CHANNEL`, `ARENA_CHANNELS`, and `ARENA_USER` are all unset:
 
 - `/` displays the editorial landing page.
 - `/guide` opens the built-in setup and customization guide (`noindex`), with copy-ready `.env.local` recipes and live draft-to-hosted export (`/guide?site=<slug>`).
-- `/example` shows an illustrative sample archive (`noindex`).
+- `/example` renders the live public `spheres-sphered` channel as an Archive Grid example site (`noindex`).
 - `/create` lets you preview a single channel, multi-channel site (up to 8 channels), or user profile in any layout as a local JSON snapshot at `/s/[siteSlug]` (and `/s/[siteSlug]/c/[channelSlug]` with live layout switching). Any personal token entered in `/create` is used only for the outbound fetch and never saved to disk.
 
 Drafts have no authentication—anyone with a draft link can view it. Local draft creation, `/s/[siteSlug]`, `/s/[siteSlug]/c/[channelSlug]`, `/api/draft-preview/...`, `/guide?site=...`, and stored-site sitemap entries are automatically disabled when `VERCEL=1`.

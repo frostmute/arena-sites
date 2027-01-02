@@ -43,6 +43,13 @@ export const templates: SiteTemplate[] = [
   },
 ];
 
+export type TemplatePagination = {
+  page: number;
+  totalPages: number | null;
+  prevHref: string | null;
+  nextHref: string | null;
+};
+
 export type ArchiveGridTemplateProps = {
   channel: ArenaChannel;
   page: ArenaPage;
@@ -53,6 +60,7 @@ export type ArchiveGridTemplateProps = {
   utilitySlot?: React.ReactNode;
   /** Render inside another page shell (for example the marketing preview). */
   embedded?: boolean;
+  pagination?: TemplatePagination | null;
 };
 
 export type UserIndexTemplateProps = {
@@ -126,24 +134,44 @@ export function TemplateNav({
   );
 }
 
+function safeBlockHref(href: string | null | undefined): string | null {
+  if (!href) return null;
+  if (href.startsWith('/') && !href.startsWith('//')) return href;
+  return toSafeHttpUrl(href);
+}
+
+function isInternalHref(href: string): boolean {
+  return href.startsWith('/') && !href.startsWith('//');
+}
+
 function BlockCard({ block }: { block: ArenaBlock }) {
+  const href = safeBlockHref(block.href);
+  const internal = Boolean(href && isInternalHref(href));
+
   if (block.type === 'Text') {
     const safeHtml = sanitizeArenaHtml(block.contentHtml);
-    return (
-      <article className="template-card template-text-card">
+    const textBody = (
+      <>
         <div className="template-type">Text</div>
         {safeHtml ? (
           <div className="template-body" dangerouslySetInnerHTML={{ __html: safeHtml }} />
         ) : (
           <p className="template-body">{block.title || ''}</p>
         )}
-      </article>
+      </>
     );
+    if (href && internal) {
+      return (
+        <a className="template-card template-text-card" href={href}>
+          {textBody}
+        </a>
+      );
+    }
+    return <article className="template-card template-text-card">{textBody}</article>;
   }
 
   const imageSrc = toSafeHttpUrl(block.image?.src);
   const imageSrcset = toSafeSrcset(block.image?.srcset);
-  const href = toSafeHttpUrl(block.href);
 
   const body = (
     <>
@@ -160,17 +188,42 @@ function BlockCard({ block }: { block: ArenaBlock }) {
       )}
       <div className="template-caption">
         <strong>{block.title || 'Untitled'}</strong>
-        {block.hrefLabel && <span>{block.hrefLabel} ↗</span>}
+        {block.hrefLabel && <span>{block.hrefLabel}{internal ? '' : ' ↗'}</span>}
       </div>
     </>
   );
 
   if (!href) return <article className="template-card">{body}</article>;
 
+  if (internal) {
+    return (
+      <a className="template-card" href={href}>
+        {body}
+      </a>
+    );
+  }
+
   return (
     <a className="template-card" href={href} target="_blank" rel="noopener noreferrer ugc nofollow">
       {body}
     </a>
+  );
+}
+
+function TemplatePaginationNav({ pagination }: { pagination: TemplatePagination }) {
+  const prevHref = pagination.prevHref ? safeNavHref(pagination.prevHref) : null;
+  const nextHref = pagination.nextHref ? safeNavHref(pagination.nextHref) : null;
+  if (!prevHref && !nextHref) return null;
+
+  return (
+    <nav className="template-pagination" aria-label="Channel pages">
+      {prevHref ? <a href={prevHref}>← Previous</a> : <span />}
+      <span>
+        Page {pagination.page}
+        {pagination.totalPages !== null ? ` of ${pagination.totalPages}` : ''}
+      </span>
+      {nextHref ? <a href={nextHref}>Next →</a> : <span />}
+    </nav>
   );
 }
 
@@ -290,6 +343,7 @@ export function ArchiveGridTemplate({
   homeHref = '/',
   utilitySlot = null,
   embedded = false,
+  pagination = null,
 }: ArchiveGridTemplateProps) {
   const channelHref = toSafeHttpUrl(channel.url);
   const { total, incomplete } = getArchiveCoverage(channel, page);
@@ -316,7 +370,7 @@ export function ArchiveGridTemplate({
           {channelHref && <a href={channelHref} target="_blank" rel="noopener noreferrer ugc nofollow">VIEW SOURCE ↗</a>}
         </div>
       </header>
-      {!embedded && incomplete && <p className="archive-notice">Showing the first page of this channel{total !== null ? ` (${page.blocks.length} of ${total} entries)` : ''}. View the full collection on Are.na.</p>}
+      {!embedded && !pagination && incomplete && <p className="archive-notice">Showing the first page of this channel{total !== null ? ` (${page.blocks.length} of ${total} entries)` : ''}. View the full collection on Are.na.</p>}
       <div className="archive-rule"><span>THE COLLECTION</span><span>CURATED ON ARE.NA &nbsp; ✺</span></div>
       {page.blocks.length ? (
         <section className="template-grid" aria-label="Channel collection">
@@ -325,6 +379,7 @@ export function ArchiveGridTemplate({
       ) : (
         <p className="archive-empty">Nothing here yet. Add something to your Are.na channel to begin your collection.</p>
       )}
+      {pagination && <TemplatePaginationNav pagination={pagination} />}
       <footer className="template-footer"><span>✺ &nbsp; MADE FOR THE THINGS WORTH KEEPING.</span><span>POWERED BY ARE.NA-SITES</span></footer>
     </Shell>
   );
