@@ -14,13 +14,13 @@
     "@arena-sites/arena": "workspace:*",
     "@arena-sites/db": "workspace:*",
     "@arena-sites/templates": "workspace:*",
-    "next": "^15.5.31",
+    "next": "^16.5.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },
   "devDependencies": {
     "@eslint/eslintrc": "^3.3.7",
-    "@types/node": "^24.5.2",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.1.13",
     "@types/react-dom": "^19.1.9",
     "eslint": "^9.39.5",

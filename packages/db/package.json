@@ -12,7 +12,7 @@
     ".": "./src/index.ts"
   },
   "devDependencies": {
-    "@types/node": "^24.5.2",
+    "@types/node": "^26.6.12",
     "typescript": "^5.9.2"
   }
 }
