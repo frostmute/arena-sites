@@ -30,7 +30,7 @@ Used for evaluating templates and generating `.env.local` configs before deployi
 
 - `/` renders the editorial landing page.
 - `/guide` renders the built-in setup & customization guide (`noindex`). With `?site=<slug>`, it reads the local draft and emits a copy-ready `.env.local` snippet matching that draft (never including secrets).
-- `/example` renders an illustrative static sample archive (`noindex`).
+- `/example` renders the live public `spheres-sphered` channel as an Archive Grid example site (`noindex`), with in-example pagination and block pages. The homepage preview uses the same channel.
 - `/create` accepts single-channel, multi-channel (up to 8), or user-profile inputs plus a layout choice and optional ephemeral token (used once, never saved). User-mode drafts pre-fetch previews for up to 20 public channels (60 with a token) in batches of 4. Snapshots are stored via `@arena-sites/db` and rendered at `/s/[siteSlug]` and `/s/[siteSlug]/c/[channelSlug]` (with live layout switching via `?layout=`).
 - `/api/channel-preview/[slug]` (hosted) and `/api/draft-preview/[siteSlug]/[channelSlug]` (local draft) lazily populate directory card thumbnails, returning `404` for unlisted or disallowed private slugs.
 - `/preview/[slug]` redirects users to `/create?channel=<slug>` since previews moved to stored snapshots.
@@ -76,6 +76,6 @@ When `VERCEL=1` (`isServerlessHost()`), draft creation, `/s/[siteSlug]`, `/s/[si
 
 ## Current limitations
 
-- Fetches the first page only per channel (up to 50 blocks); pagination inside channels is not yet implemented.
+- Personal-site channel pages still fetch the first page only (up to 50 blocks). The marketing `/example` route paginates through the full `spheres-sphered` channel.
 - User profile mode fetches up to 100 channels (page 1, `updated_at_desc`), and local multi-channel drafts cap at 8 channels.
 - Single-tenant env-configured hosting; no built-in accounts, dashboard editor, automated OAuth flow, custom-domain provisioning, billing, or analytics.

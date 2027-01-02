@@ -6,9 +6,14 @@ vi.mock('next/cache', () => ({
 }));
 
 import {
+  EXAMPLE_CHANNEL_SLUG,
   LANDING_PREVIEW_BLOCK_LIMIT,
   LANDING_PREVIEW_CHANNEL_SLUG,
+  exampleBlockHref,
+  examplePageHref,
+  parseExamplePageNumber,
   selectLandingPreviewBlocks,
+  withExampleBlockHrefs,
 } from '../apps/web/src/lib/landing-preview';
 
 function pageWith(blocks: ArenaPage['blocks']): ArenaPage {
@@ -28,6 +33,37 @@ function pageWith(blocks: ArenaPage['blocks']): ArenaPage {
 describe('landing preview selection', () => {
   it('uses the owner public channel chosen for the marketing preview', () => {
     expect(LANDING_PREVIEW_CHANNEL_SLUG).toBe('spheres-sphered');
+    expect(EXAMPLE_CHANNEL_SLUG).toBe(LANDING_PREVIEW_CHANNEL_SLUG);
+  });
+
+  it('parses example pagination and keeps links inside /example', () => {
+    expect(parseExamplePageNumber(undefined)).toBe(1);
+    expect(parseExamplePageNumber('3')).toBe(3);
+    expect(parseExamplePageNumber('0')).toBe(1);
+    expect(parseExamplePageNumber('nope')).toBe(1);
+    expect(examplePageHref(1)).toBe('/example');
+    expect(examplePageHref(4)).toBe('/example?page=4');
+    expect(exampleBlockHref('34389051')).toBe('/example/blocks/34389051');
+  });
+
+  it('rewrites example grid links to in-example block pages', () => {
+    const rewritten = withExampleBlockHrefs(
+      pageWith([
+        {
+          id: '34389051',
+          type: 'Image',
+          title: 'Sphere',
+          description: null,
+          image: { src: 'https://images.example/sphere.jpg', srcset: '', width: 100, height: 100, alt: '' },
+          contentHtml: null,
+          href: 'https://example.com/source',
+          hrefLabel: 'example.com',
+          rawUpdatedAt: null,
+        },
+      ]),
+    );
+    expect(rewritten.blocks[0]?.href).toBe('/example/blocks/34389051');
+    expect(rewritten.blocks[0]?.hrefLabel).toBe('Image');
   });
 
   it('prefers image blocks and caps the preview length', () => {

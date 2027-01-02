@@ -393,14 +393,28 @@ export async function getArenaChannelPage(
   };
 }
 
-export async function getArenaSnapshot(slug: string, token?: string): Promise<ArenaSnapshot> {
+export async function getArenaSnapshot(
+  slug: string,
+  token?: string,
+  page = 1,
+): Promise<ArenaSnapshot> {
   const safeSlug = normalizeSlug(slug);
-  const [channel, page] = await Promise.all([
+  const safePage = Number.isInteger(page) && page > 0 ? page : 1;
+  const [channel, channelPage] = await Promise.all([
     getArenaChannel(safeSlug, token),
-    getArenaChannelPage(safeSlug, 1, ARENA_PAGE_SIZE, token),
+    getArenaChannelPage(safeSlug, safePage, ARENA_PAGE_SIZE, token),
   ]);
 
-  return { channel, page, fetchedAt: new Date().toISOString() };
+  return { channel, page: channelPage, fetchedAt: new Date().toISOString() };
+}
+
+export async function getArenaBlock(id: string, token?: string): Promise<ArenaBlock> {
+  const safeId = id.trim();
+  if (!/^\d+$/.test(safeId)) {
+    throw inputError('Are.na block IDs must be numeric.');
+  }
+  const block = await arenaFetch<RawBlock>(`/blocks/${encodeURIComponent(safeId)}`, token);
+  return normalizeArenaBlock(block);
 }
 const RESERVED_USER_PATHS = new Set([
   'about',
